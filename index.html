@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered sentiment analysis API for text polarity, subjectivity, emotions, keywords, and NLP insights. Fast JSON responses.">
+    <meta name="keywords" content="sentiment analysis API, NLP API, text analysis API, polarity, emotions, subjectivity, keyword extraction">
+    <title>Text Sentiment & NLP Insights API</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>Text Sentiment & NLP Insights API</h1>
+        <p>Analyze sentiment, emotions, polarity, subjectivity, and keywords from any text with one API call.</p>
+
+        <a href="https://rapidapi.com/CompassSolutionsGa/api/text-sentiment-nlp-insights-api/" class="cta">Subscribe on RapidAPI</a>
+    </div>
+</header>
+
+<section class="demo">
+    <h2>Live Text Analyzer</h2>
+    <p>Test the API instantly below.</p>
+
+    <textarea id="inputText" placeholder="Type or paste text to analyze..."></textarea>
+
+    <select id="mode">
+        <option value="basic">Basic Sentiment</option>
+        <option value="advanced">Advanced NLP Insights</option>
+    </select>
+
+    <input id="apiKey" type="text" placeholder="Enter your RapidAPI Key">
+
+    <button onclick="analyze()">Analyze Text</button>
+
+    <pre id="output"></pre>
+</section>
+
+<section class="features">
+    <h2>What This API Provides</h2>
+    <ul>
+        <li>Sentiment: positive, neutral, negative</li>
+        <li>Polarity & subjectivity scoring</li>
+        <li>Emotion scoring</li>
+        <li>Keyword extraction</li>
+        <li>Named-entity recognition (NER)</li>
+        <li>Reconstructed and normalized text</li>
+    </ul>
+</section>
+
+<section class="code-examples">
+    <h2>Example Request (JavaScript)</h2>
+
+<pre>
+fetch("https://text-sentiment-nlp-insights-api.p.rapidapi.com/v1/basic", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "X-RapidAPI-Key": "YOUR_KEY",
+    "X-RapidAPI-Host": "text-sentiment-nlp-insights-api.p.rapidapi.com"
+  },
+  body: JSON.stringify({ text: "I love this!" })
+})
+.then(res => res.json())
+.then(console.log);
+</pre>
+
+</section>
+
+<footer>
+    <p>© 2025 Text Sentiment & NLP Insights API</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
