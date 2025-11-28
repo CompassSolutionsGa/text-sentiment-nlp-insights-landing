@@ -1,79 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AI-powered sentiment analysis API for text polarity, subjectivity, emotions, keywords, and NLP insights. Fast JSON responses.">
-    <meta name="keywords" content="sentiment analysis API, NLP API, text analysis API, polarity, emotions, subjectivity, keyword extraction">
-    <title>Text Sentiment & NLP Insights API</title>
-
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Sentiment & NLP Insights API</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-
-<header class="hero">
-    <div class="hero-content">
-        <h1>Text Sentiment & NLP Insights API</h1>
-        <p>Analyze sentiment, emotions, polarity, subjectivity, and keywords from any text with one API call.</p>
-
-        <a href="https://rapidapi.com/CompassSolutionsGa/api/text-sentiment-nlp-insights-api/" class="cta">Subscribe on RapidAPI</a>
+  <header class="hero">
+    <div class="hero-inner container">
+      <div class="hero-copy">
+        <h1>Text Sentiment &amp; NLP Insights API</h1>
+        <p class="hero-subtitle">
+          Analyze sentiment, emotions, polarity, subjectivity, named entities, and keywords from any text with a single API call.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://rapidapi.com/CompassSolutionsGa/api/text-sentiment-nlp-insights-api"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Subscribe on RapidAPI
+          </a>
+          <a href="#demo" class="btn btn-ghost">Try it live</a>
+        </div>
+        <p class="hero-footnote">
+          Hosted on RapidAPI. Bring your own RapidAPI key and start analyzing text in seconds.
+        </p>
+      </div>
+      <div class="hero-highlight">
+        <h2>What you get</h2>
+        <ul>
+          <li>Overall sentiment: positive, neutral, negative</li>
+          <li>Polarity and subjectivity scores</li>
+          <li>Emotion scoring (joy, trust, etc.)</li>
+          <li>Keyword extraction and NER</li>
+          <li>Reconstructed and normalized text</li>
+        </ul>
+      </div>
     </div>
-</header>
+  </header>
 
-<section class="demo">
-    <h2>Live Text Analyzer</h2>
-    <p>Test the API instantly below.</p>
+  <main>
+    <!-- Live Demo -->
+    <section id="demo" class="section">
+      <div class="container">
+        <h2>Live Text Analyzer</h2>
+        <p class="section-intro">
+          Paste any text below, choose the endpoint, add your RapidAPI key, and see the raw JSON response in real time.
+        </p>
 
-    <textarea id="inputText" placeholder="Type or paste text to analyze..."></textarea>
+        <form id="analyzer-form" class="card demo-card">
+          <label for="text-input" class="label">Input text</label>
+          <textarea
+            id="text-input"
+            class="textarea"
+            rows="6"
+            placeholder="Type or paste text to analyze..."
+          ></textarea>
 
-    <select id="mode">
-        <option value="basic">Basic Sentiment</option>
-        <option value="advanced">Advanced NLP Insights</option>
-    </select>
+          <div class="demo-row">
+            <div class="demo-col">
+              <label for="endpoint-select" class="label">Endpoint</label>
+              <select id="endpoint-select" class="select">
+                <option value="advanced">Advanced NLP Insights (/v1/advanced)</option>
+                <option value="basic">Basic Sentiment Analysis (/v1/basic)</option>
+              </select>
+            </div>
+            <div class="demo-col">
+              <label for="api-key-input" class="label">RapidAPI key</label>
+              <input
+                id="api-key-input"
+                type="password"
+                class="input"
+                placeholder="Enter your RapidAPI key"
+              />
+            </div>
+          </div>
 
-    <input id="apiKey" type="text" placeholder="Enter your RapidAPI Key">
+          <button type="submit" class="btn btn-primary btn-full" id="analyze-btn">
+            Analyze Text
+          </button>
 
-    <button onclick="analyze()">Analyze Text</button>
+          <p class="help-text">
+            Your key is only used in your browser to call RapidAPI directly. No keys are stored or logged by this page.
+          </p>
 
-    <pre id="output"></pre>
-</section>
+          <pre id="result-output" class="code-block" aria-label="API response"></pre>
+        </form>
+      </div>
+    </section>
 
-<section class="features">
-    <h2>What This API Provides</h2>
-    <ul>
-        <li>Sentiment: positive, neutral, negative</li>
-        <li>Polarity & subjectivity scoring</li>
-        <li>Emotion scoring</li>
-        <li>Keyword extraction</li>
-        <li>Named-entity recognition (NER)</li>
-        <li>Reconstructed and normalized text</li>
-    </ul>
-</section>
+    <!-- Features -->
+    <section class="section section-alt">
+      <div class="container features">
+        <div>
+          <h2>Core Capabilities</h2>
+          <ul>
+            <li><strong>Basic Sentiment</strong> – quick positive / neutral / negative label with scores.</li>
+            <li><strong>Advanced Insights</strong> – emotions, entities, keywords, reconstructed text, and more.</li>
+            <li><strong>Simple JSON</strong> – predictable, flat JSON objects designed for dashboards and automations.</li>
+            <li><strong>Fast integration</strong> – fetch, Axios, cURL, Python requests, or any HTTP client.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Great for</h2>
+          <ul>
+            <li>Monitoring customer feedback and reviews.</li>
+            <li>Enriching chat transcripts and support tickets.</li>
+            <li>Ranking social posts by sentiment or emotion.</li>
+            <li>Building internal tooling or analytics dashboards.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-<section class="code-examples">
-    <h2>Example Request (JavaScript)</h2>
+    <!-- Quickstart -->
+    <section class="section">
+      <div class="container">
+        <h2>Quickstart in Three Steps</h2>
+        <ol class="steps-list">
+          <li><strong>Subscribe on RapidAPI</strong> and copy your API key.</li>
+          <li><strong>Make a POST request</strong> to <code>/v1/basic</code> or <code>/v1/advanced</code> with a JSON body containing a <code>text</code> field.</li>
+          <li><strong>Use the JSON response</strong> in your app, dashboard, or automation flow.</li>
+        </ol>
+      </div>
+    </section>
 
-<pre>
-fetch("https://text-sentiment-nlp-insights-api.p.rapidapi.com/v1/basic", {
+    <!-- Code Examples -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Code Examples</h2>
+        <p class="section-intro">
+          Plug the API into your stack using one of these minimal examples. Replace <code>YOUR_KEY</code> with your RapidAPI key.
+        </p>
+
+        <div class="examples-grid">
+          <div class="card">
+            <h3>Basic Sentiment (JavaScript Fetch)</h3>
+            <pre class="code-block"><code>fetch("https://text-sentiment-nlp-insights-api.p.rapidapi.com/v1/basic", {
   method: "POST",
   headers: {
     "content-type": "application/json",
     "X-RapidAPI-Key": "YOUR_KEY",
     "X-RapidAPI-Host": "text-sentiment-nlp-insights-api.p.rapidapi.com"
   },
-  body: JSON.stringify({ text: "I love this!" })
+  body: JSON.stringify({
+    text: "This API works incredibly well. Highly recommended."
+  })
 })
-.then(res => res.json())
-.then(console.log);
-</pre>
+  .then(res =&gt; res.json())
+  .then(console.log);</code></pre>
+          </div>
 
-</section>
+          <div class="card">
+            <h3>Advanced Insights (Python Requests)</h3>
+            <pre class="code-block"><code>import requests
 
-<footer>
-    <p>© 2025 Text Sentiment & NLP Insights API</p>
-</footer>
+url = "https://text-sentiment-nlp-insights-api.p.rapidapi.com/v1/advanced"
 
-<script src="app.js"></script>
+payload = {
+    "text": "The service was slow at first, but the support team was very helpful."
+}
+
+headers = {
+    "content-type": "application/json",
+    "X-RapidAPI-Key": "YOUR_KEY",
+    "X-RapidAPI-Host": "text-sentiment-nlp-insights-api.p.rapidapi.com"
+}
+
+response = requests.post(url, json=payload, headers=headers)
+print(response.json())</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>cURL (Basic Sentiment)</h3>
+            <pre class="code-block"><code>curl --request POST \
+  --url https://text-sentiment-nlp-insights-api.p.rapidapi.com/v1/basic \
+  --header 'content-type: application/json' \
+  --header 'X-RapidAPI-Key: YOUR_KEY' \
+  --header 'X-RapidAPI-Host: text-sentiment-nlp-insights-api.p.rapidapi.com' \
+  --data '{"text":"Great product, but delivery was slow."}'</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>Node.js (Axios – Advanced)</h3>
+            <pre class="code-block"><code>import axios from "axios";
+
+const options = {
+  method: "POST",
+  url: "https://text-sentiment-nlp-insights-api.p.rapidapi.com/v1/advanced",
+  headers: {
+    "content-type": "application/json",
+    "X-RapidAPI-Key": "YOUR_KEY",
+    "X-RapidAPI-Host": "text-sentiment-nlp-insights-api.p.rapidapi.com"
+  },
+  data: {
+    text: "The pricing was fair and the support team did a great job."
+  }
+};
+
+axios.request(options)
+  .then(res =&gt; console.log(res.data))
+  .catch(console.error);</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Response Shape -->
+    <section class="section">
+      <div class="container">
+        <h2>Response Examples</h2>
+
+        <div class="examples-grid">
+          <div class="card">
+            <h3>Basic Sentiment Response</h3>
+            <pre class="code-block"><code>{
+  "sentiment": "positive",
+  "polarity": 0.82,
+  "subjectivity": 0.65
+}</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>Advanced NLP Response</h3>
+            <pre class="code-block"><code>{
+  "overall_sentiment": "positive",
+  "overall_polarity": 0.42,
+  "overall_subjectivity": 0.63,
+  "emotions": {
+    "joy": 0.70,
+    "trust": 0.50
+  },
+  "keywords": ["service", "support team"],
+  "entities": [
+    { "text": "support team", "label": "ORG" }
+  ],
+  "input_text": "The service was slow at first, but the support team was very helpful."
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2025 Text Sentiment &amp; NLP Insights API</p>
+      <p>
+        Built by CompassSolutionsGa •
+        <a
+          href="https://rapidapi.com/CompassSolutionsGa/api/text-sentiment-nlp-insights-api"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on RapidAPI
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
